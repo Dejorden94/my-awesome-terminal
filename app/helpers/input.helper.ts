@@ -6,6 +6,9 @@ export function inputValidation(userInput:string) {
         case 'cd':
             console.log('Changing directory...');
             break;
+        case 'echo':
+            console.log(userInput);
+            break;
         case 'exit':
             break;
         default:
