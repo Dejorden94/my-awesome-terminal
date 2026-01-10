@@ -1,5 +1,5 @@
-export function inputValidation(userInput:string) {
-    switch(userInput) {
+export function inputValidation(command:string, userInput:string) {
+    switch(command) {
         case 'ls':
             console.log('Listing files...');
             break;
@@ -12,7 +12,7 @@ export function inputValidation(userInput:string) {
         case 'exit':
             break;
         default:
-            console.log(`${userInput}: command not found`);
+            console.log(`${command}: command not found`);
             break;
     }
 }
