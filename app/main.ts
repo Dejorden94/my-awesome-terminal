@@ -1,4 +1,5 @@
 import { createInterface } from "readline";
+import {inputValidation} from "./helpers/input.helper.ts";
 
 const rl = createInterface({
   input: process.stdin,
@@ -6,5 +7,6 @@ const rl = createInterface({
 });
 
 rl.question("$ ", (answer) => {
+  inputValidation(answer)
   rl.close();
 });
