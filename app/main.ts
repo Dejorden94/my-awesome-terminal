@@ -6,7 +6,17 @@ const rl = createInterface({
   output: process.stdout,
 });
 
-rl.question("$ ", (answer) => {
-  inputValidation(answer)
-  rl.close();
-});
+const startTerminal= () => {
+  rl.question("$ ", (answer) => {
+    if (answer.toLowerCase() === 'exit') {
+      inputValidation(answer)
+      rl.close();
+      return;
+    }
+    inputValidation(answer);
+
+    startTerminal();
+  });
+}
+
+startTerminal();
