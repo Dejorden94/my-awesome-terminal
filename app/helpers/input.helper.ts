@@ -7,7 +7,6 @@ export function inputValidation(userInput:string) {
             console.log('Changing directory...');
             break;
         case 'exit':
-            console.log('Goodbye!');
             break;
         default:
             console.log(`${userInput}: command not found`);
