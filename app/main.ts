@@ -1,33 +1,21 @@
-import { createInterface } from "readline";
-import {inputValidation} from "./helpers/input.helper.ts";
+import {createInterface} from "readline";
+import {createInputArray, handleUserInput} from "./helpers/input.helper.ts";
 
 const rl = createInterface({
-  input: process.stdin,
-  output: process.stdout,
+    input: process.stdin,
+    output: process.stdout,
 });
 
-const startTerminal= () => {
-  rl.question("$ ", (answer) => {
-    const command = trimCommand(answer);
-    const trimmedInput = trimInput(command, answer);
-    if (command.toLowerCase() === 'exit') {
-      rl.close();
-      return;
-    }
-    inputValidation(command, trimmedInput);
-    startTerminal();
-  });
+const startTerminal = () => {
+    rl.question("$ ", (answer) => {
+        const enteredValues = createInputArray(answer);
+        if (enteredValues[0] === 'exit' && enteredValues.length === 1) {
+            rl.close();
+            return;
+        }
+        handleUserInput(enteredValues);
+        startTerminal();
+    });
 }
 
 startTerminal();
-
-function trimCommand(userInput: string) {
-  const firstSpaceIndex = userInput.indexOf(' ');
-  if (firstSpaceIndex === -1) {
-    return userInput;
-  }
-  return userInput.slice(0, (firstSpaceIndex));
-}
-function trimInput(command:string, userInput:string) {
-  return userInput.slice(command.length + 1);
-}
