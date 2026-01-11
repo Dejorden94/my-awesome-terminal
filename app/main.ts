@@ -1,5 +1,5 @@
 import { createInterface } from "readline";
-import {inputValidation} from "./helpers/input.helper.ts";
+import {inputValidation, trimCommand, trimInput} from "./helpers/input.helper.ts";
 
 const rl = createInterface({
   input: process.stdin,
@@ -20,14 +20,3 @@ const startTerminal= () => {
 }
 
 startTerminal();
-
-function trimCommand(userInput: string) {
-  const firstSpaceIndex = userInput.indexOf(' ');
-  if (firstSpaceIndex === -1) {
-    return userInput;
-  }
-  return userInput.slice(0, (firstSpaceIndex));
-}
-function trimInput(command:string, userInput:string) {
-  return userInput.slice(command.length + 1);
-}
