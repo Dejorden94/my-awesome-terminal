@@ -1,18 +1,32 @@
-export function inputValidation(command:string, userInput:string) {
-    switch(command) {
+import {Command} from "../classes/command.classes.ts";
+
+const command = new Command();
+
+export function commandCheck(inputCommand: string, userInputArray: string[]) {
+    switch (inputCommand) {
         case 'ls':
-            console.log('Listing files...');
+            command.executeLs();
             break;
         case 'cd':
-            console.log('Changing directory...');
+            command.executeCd();
             break;
         case 'echo':
-            console.log(userInput);
+            userInputArray.shift();
+            command.executeEcho(userInputArray);
             break;
-        case 'exit':
+        case 'type':
+            command.executeType(userInputArray);
             break;
         default:
-            console.log(`${command}: command not found`);
+            console.log(`${inputCommand}: command not found`);
             break;
     }
+}
+
+export function handleUserInput(userInput: string[]) {
+        commandCheck(userInput[0], userInput);
+}
+
+export function createInputArray(userInput: string) {
+    return userInput.split(' ');
 }
